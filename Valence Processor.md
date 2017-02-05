@@ -13,7 +13,7 @@ This processor determines valence in the following discrete scale:
 | MIXED    | Contains more than one valence from above |
 
 Word List Lookup
-================
+----------------
 
 Each word is looked up from a predefined emotional dictionary, obtaining the integer value:
 
@@ -24,8 +24,7 @@ Each word is looked up from a predefined emotional dictionary, obtaining the int
 |    -1 | Word is negative                                | NEGATIVE              |
 |    -8 | Word is extremely negative                      | EXTREME               |
 
-Aggregation
------------
+### Aggregation
 
 All tokens not explicitly stated otherwise are aggregated together by group-summarizing results of the sub-tokens. For example, having child tokens classified as:
 
@@ -46,8 +45,7 @@ result of the current token would be calculated like:
 
 where arguments Zx, Px and Nx of each valence function is a total number of words classified as being in that valence.
 
-Paragraph
----------
+### Paragraph
 
 As an exception from the above, paragraph level results are aggregated by summarizing all words in all sentences of the paragraph using a following rule set:
 
@@ -61,8 +59,7 @@ As an exception from the above, paragraph level results are aggregated by summar
 
 Above means that if any word in a paragraph was classified as extremely negative, all words in that paragraph are counted as negative etc.
 
-Corpus
-------
+### Corpus
 
 Corpus results would first be aggregated from paragraph results using the method described above. After that, further post-processing will be done using following rules.
 
